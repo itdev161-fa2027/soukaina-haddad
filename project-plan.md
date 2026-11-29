@@ -51,24 +51,24 @@ Task status:
 2. Add the POST and GET comment routes to server.js and test them in Postman - done
 3. Add the PUT and DELETE comment routes with the 403 author check and test them in Postman - done
 4. Delete a post's comments when the post is deleted - done
-5. Add the comment functions to client/src/services/api.js - not started
-6. Create CommentItem and CommentList and show the comments in PostDetail - not started
-7. Create CommentForm and use it to add comments when logged in - not started
-8. Add editing and deleting with a confirmation to CommentItem for the comment's author - not started
+5. Add the comment functions to client/src/services/api.js - done
+6. Create CommentItem and CommentList and show the comments in PostDetail - done
+7. Create CommentForm and use it to add comments when logged in - done
+8. Add editing and deleting with a confirmation to CommentItem for the comment's author - done
 9. Run every check in What I Will Test and fix anything that fails - not started
 10. Test registering, logging in, and creating, editing, and deleting posts again - not started
 11. Update the README and record the video - not started
 
-What works now: The Comment model with post, user, body, and createDate fields ("Add Comment model"). A logged-in user can add a comment to a post, and anyone can get a post's comments with the author's name ("Add routes to create and get comments"). The author of a comment can edit and delete it, and any other user gets a 403 status ("Add routes to update and delete comments"). When a post is deleted, its comments are deleted too ("Delete a post's comments when the post is deleted"). I tested all of these routes in Postman with two users, John Doe and Jane Smith, including an empty comment (400), a request with no token (401), a post id that does not exist (404), and another user's edit and delete (403).
+What works now: The Comment model with post, user, body, and createDate fields ("Add Comment model"). A logged-in user can add a comment to a post, and anyone can get a post's comments with the author's name ("Add routes to create and get comments"). The author of a comment can edit and delete it, and any other user gets a 403 status ("Add routes to update and delete comments"). When a post is deleted, its comments are deleted too ("Delete a post's comments when the post is deleted"). I tested all of these routes in Postman with two users, John Doe and Jane Smith, including an empty comment (400), a request with no token (401), a post id that does not exist (404), and another user's edit and delete (403). The front end has comment functions in api.js for all four routes ("Add comment functions to the API service"). The post page shows a Comments section with each comment's author, date, and text, or "No comments yet." ("Show a post's comments on the post page"). A logged-in user can add a comment from the post page, and a visitor sees a link to log in instead of the form ("Add a comment form for logged-in users"). The author of a comment sees Edit and Delete on it, editing uses the same form with Save and Cancel, and deleting asks for a confirmation first ("Let comment authors edit and delete their comments").
 
-Changes to the plan: none
+Changes to the plan: In Questions or Risks I planned to fetch the comments again after each change. I changed this to update the list in state instead, by adding the new comment, replacing the edited one, or removing the deleted one. I did this because my routes already return the saved comment with the user's name, so fetching again was not needed. A refresh still shows the same comments, because they are saved on the server.
 
 Problems: Postman could not send requests to localhost at first and showed a Cloud Agent error. I fixed it by switching to Postman's Desktop Agent. Some of my requests returned 404 because I used the wrong id in the URL, such as the user's id instead of the post's id, or a post I had already deleted. I fixed this by sending a GET request first and copying the right _id from the response. One request returned 401 because I opened a new tab and the x-auth-token header was not there, so I added the header again.
 
-Remaining work: In Week 3 I will build the front end: add the comment functions to api.js, create CommentList, CommentItem, and CommentForm, show the comments in PostDetail, and add editing and deleting for the comment's author. In Week 4 I will run every check in What I Will Test, test the features from Activities 1-9 again, update the README, and record the video.
+Remaining work: In Week 4 I will run every check in What I Will Test, test the features from Activities 1-9 again, update the README, and record the video.
 
 ## AI Usage
 
 Tools: Claude
-What I used them for: compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, helped me write out the test checks and task order for this plan, helped me write the Comment model and the four comment routes in the same style as my post routes, and walked me through testing the routes in Postman
-How I checked the result: I compared the plan with the Comments section of the Final Project Options and with my own server.js, auth middleware, and Post model to make sure the routes and fields match how my project already works. I tested every comment route in Postman as two different users before committing it, and checked that deleting a post also removed its comments.
+What I used them for: compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, helped me write out the test checks and task order for this plan, helped me write the Comment model and the four comment routes in the same style as my post routes, walked me through testing the routes in Postman, and helped me write the CommentList, CommentItem, and CommentForm components and the comment code in PostDetail
+How I checked the result: I compared the plan with the Comments section of the Final Project Options and with my own server.js, auth middleware, and Post model to make sure the routes and fields match how my project already works. I tested every comment route in Postman as two different users before committing it, and checked that deleting a post also removed its comments. I tested each front-end task in the browser as a logged-in user and as a visitor before committing it.
