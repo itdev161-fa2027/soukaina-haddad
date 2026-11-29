@@ -305,6 +305,9 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
       return res.status(401).json({ msg: 'User not authorized' });
     }
 
+    // Delete the post's comments
+    await Comment.deleteMany({ post: req.params.id });
+
     await Post.findByIdAndDelete(req.params.id);
 
     res.json({ msg: 'Post removed' });
