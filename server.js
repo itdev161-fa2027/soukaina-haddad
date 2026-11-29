@@ -4,6 +4,7 @@
   import { check, validationResult } from 'express-validator';
   import User from './models/User.js';
   import Post from './models/Post.js';
+  import Comment from './models/Comment.js';
   import bcrypt from 'bcryptjs';
   import jwt from 'jsonwebtoken';
   import dotenv from 'dotenv';
@@ -307,6 +308,72 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
     await Post.findByIdAndDelete(req.params.id);
 
     res.json({ msg: 'Post removed' });
+  } catch (error) {
+    console.error(error.message);
+    if (error.kind === 'ObjectId') {
+      return res.status(404).json({ msg: 'Post not found' });
+    }
+    res.status(500).send('Server error');
+  }
+});
+
+/**
+ * @route   POST api/posts/:postId/comments
+ * @desc    Add a comment to a post
+ */
+app.post(
+  '/api/posts/:postId/comments',
+  [
+    auth,
+    check('body', 'Comment is required').trim().not().isEmpty(),
+    check('body', 'Comment must be 500 characters or less').isLength({ max: 500 }),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+      const post = await Post.findById(req.params.postId);
+
+      if (!post) {
+        return res.status(404).json({ msg: 'Post not found' });
+      }
+
+      const newComment = new Comment({
+        post: req.params.postId,
+        user: req.user.id,
+        body: req.body.body,
+      });
+
+      const comment = await newComment.save();
+
+      // Populate user data before returning
+      await comment.populate('user', 'name');
+
+      res.json(comment);
+    } catch (error) {
+      console.error(error.message);
+      if (error.kind === 'ObjectId') {
+        return res.status(404).json({ msg: 'Post not found' });
+      }
+      res.status(500).send('Server error');
+    }
+  }
+);
+
+/**
+ * @route   GET api/posts/:postId/comments
+ * @desc    Get all comments for a post
+ */
+app.get('/api/posts/:postId/comments', async (req, res) => {
+  try {
+    const comments = await Comment.find({ post: req.params.postId })
+      .populate('user', 'name')
+      .sort({ createDate: 1 });
+
+    res.json(comments);
   } catch (error) {
     console.error(error.message);
     if (error.kind === 'ObjectId') {
