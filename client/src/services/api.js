@@ -109,3 +109,47 @@ export const deletePost = async (id) => {
     throw error;
   }
 };
+
+// Get a post's comments
+export const getComments = async (postId) => {
+  try {
+    const response = await api.get(`/posts/${postId}/comments`);
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching comments:', error);
+    throw error;
+  }
+};
+
+// Add a comment to a post
+export const createComment = async (postId, body) => {
+  try {
+    const response = await api.post(`/posts/${postId}/comments`, { body });
+    return response.data;
+  } catch (error) {
+    console.error('Error creating comment:', error);
+    throw error;
+  }
+};
+
+// Update a comment
+export const updateComment = async (id, body) => {
+  try {
+    const response = await api.put(`/comments/${id}`, { body });
+    return response.data;
+  } catch (error) {
+    console.error('Error updating comment:', error);
+    throw error;
+  }
+};
+
+// Delete a comment
+export const deleteComment = async (id) => {
+  try {
+    const response = await api.delete(`/comments/${id}`);
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting comment:', error);
+    throw error;
+  }
+};
