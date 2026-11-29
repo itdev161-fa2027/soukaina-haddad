@@ -1,8 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { getPostById, deletePost, getComments } from '../services/api';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { getPostById, deletePost, getComments, createComment } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import CommentList from '../components/CommentList';
+import CommentForm from '../components/CommentForm';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -79,6 +80,12 @@ const PostDetail = () => {
     }
   };
 
+  const handleAddComment = async (body) => {
+    const newComment = await createComment(id, body);
+    // Add the new comment to the end of the list
+    setComments([...comments, newComment]);
+  };
+
   // Check if current user owns the post
   const canModify = user && post && user.id === post.user?._id;
 
@@ -134,6 +141,13 @@ const PostDetail = () => {
       </article>
       <section className="comments-section">
         <h2>Comments ({comments.length})</h2>
+        {user ? (
+          <CommentForm mode="create" onSubmit={handleAddComment} />
+        ) : (
+          <p className="comment-login-message">
+            <Link to="/login">Login</Link> to add a comment.
+          </p>
+        )}
         {commentsError ? (
           <p className="comments-error">{commentsError}</p>
         ) : (
