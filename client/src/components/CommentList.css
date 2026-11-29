@@ -1,0 +1,9 @@
+.comment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.no-comments {
+  color: #666;
+  font-style: italic;
+}

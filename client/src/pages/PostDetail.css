@@ -93,3 +93,36 @@
   color: #21a1c4;
   text-decoration: underline;
 }
+
+.comments-section {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comments-section h2 {
+  color: #282c34;
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+}
+
+.comments-error {
+  color: #d32f2f;
+}
+
+.comment-login-message {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.comment-login-message a {
+  color: #61dafb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.comment-login-message a:hover {
+  text-decoration: underline;
+}

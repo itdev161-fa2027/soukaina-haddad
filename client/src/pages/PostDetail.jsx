@@ -1,7 +1,16 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { getPostById, deletePost } from '../services/api';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import {
+  getPostById,
+  deletePost,
+  getComments,
+  createComment,
+  updateComment,
+  deleteComment,
+} from '../services/api';
 import { AuthContext } from '../context/authContext';
+import CommentList from '../components/CommentList';
+import CommentForm from '../components/CommentForm';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -11,6 +20,8 @@ const PostDetail = () => {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [comments, setComments] = useState([]);
+  const [commentsError, setCommentsError] = useState(null);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -30,6 +41,21 @@ const PostDetail = () => {
     };
 
     fetchPost();
+  }, [id]);
+
+  useEffect(() => {
+    const fetchComments = async () => {
+      try {
+        const data = await getComments(id);
+        setComments(data);
+        setCommentsError(null);
+      } catch (err) {
+        setCommentsError('Failed to load comments.');
+        console.error(err);
+      }
+    };
+
+    fetchComments();
   }, [id]);
 
   const formatDate = (dateString) => {
@@ -59,6 +85,28 @@ const PostDetail = () => {
         alert(errorMsg);
       }
     }
+  };
+
+  const handleAddComment = async (body) => {
+    const newComment = await createComment(id, body);
+    // Add the new comment to the end of the list
+    setComments([...comments, newComment]);
+  };
+
+  const handleUpdateComment = async (commentId, body) => {
+    const updatedComment = await updateComment(commentId, body);
+    // Replace the old comment with the updated one
+    setComments(
+      comments.map((comment) =>
+        comment._id === commentId ? updatedComment : comment,
+      ),
+    );
+  };
+
+  const handleDeleteComment = async (commentId) => {
+    await deleteComment(commentId);
+    // Remove the deleted comment from the list
+    setComments(comments.filter((comment) => comment._id !== commentId));
   };
 
   // Check if current user owns the post
@@ -114,6 +162,26 @@ const PostDetail = () => {
           </div>
         )}
       </article>
+      <section className="comments-section">
+        <h2>Comments ({comments.length})</h2>
+        {user ? (
+          <CommentForm mode="create" onSubmit={handleAddComment} />
+        ) : (
+          <p className="comment-login-message">
+            <Link to="/login">Login</Link> to add a comment.
+          </p>
+        )}
+        {commentsError ? (
+          <p className="comments-error">{commentsError}</p>
+        ) : (
+          <CommentList
+            comments={comments}
+            user={user}
+            onUpdate={handleUpdateComment}
+            onDelete={handleDeleteComment}
+          />
+        )}
+      </section>
     </div>
   );
 };
