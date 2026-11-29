@@ -1,10 +1,10 @@
 # Final Project Plan
 
-# Milestone 1: Plan
+## Milestone 1: Plan
 
 Path: A
 
-# Enhancement: Comments
+### Enhancement: Comments
 
 What the user will see: Below each post there will be a Comments section that lists every comment with the commenter's name and the date. A logged-in user will see a form to add a comment, and the person who wrote a comment will see Edit and Delete buttons on it. A visitor can read all the comments but will not see the form or the buttons.
 
@@ -25,7 +25,7 @@ What I will test:
 - An empty comment and a comment over 500 characters are rejected with an error message
 - When a post is deleted, its comments are removed from the database too
 
-# Task List
+### Task List
 
 1. Create the Comment model in models/Comment.js - Week 2
 2. Add the POST and GET comment routes to server.js and test them in Postman - Week 2
@@ -39,12 +39,12 @@ What I will test:
 10. Test registering, logging in, and creating, editing, and deleting posts again - Week 4
 11. Update the README and record the video - Week 4
 
-# Questions or Risks
+### Questions or Risks
 
 I am not sure of the best way to refresh the list after a comment is added, edited, or deleted, either by fetching the comments again or by updating the state directly. I will try fetching them again first since it is simpler, and change it if it feels slow. I also need to remember to use 403 and not 401 for the author check, because the Activity 8 interceptor logs the user out on a 401. I will test this in Postman before building the front end. Deleting a post's comments is another risk, since a mistake there could delete the wrong comments, so I will check the database in MongoDB Atlas after testing it.
 
-# AI Usage
+## AI Usage
 
 Tools: Claude
-I used Claude to compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, and helped me write out the test checks and task order for this plan.
+What I used them for: compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, and helped me write out the test checks and task order for this plan
 How I checked the result: I compared the plan with the Comments section of the Final Project Options and with my own server.js, auth middleware, and Post model to make sure the routes and fields match how my project already works.
