@@ -383,6 +383,80 @@ app.get('/api/posts/:postId/comments', async (req, res) => {
   }
 });
 
+/**
+ * @route   PUT api/comments/:id
+ * @desc    Update a comment
+ */
+app.put(
+  '/api/comments/:id',
+  [
+    auth,
+    check('body', 'Comment is required').trim().not().isEmpty(),
+    check('body', 'Comment must be 500 characters or less').isLength({ max: 500 }),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+      const comment = await Comment.findById(req.params.id);
+
+      if (!comment) {
+        return res.status(404).json({ msg: 'Comment not found' });
+      }
+
+      // Check if user owns the comment
+      if (comment.user.toString() !== req.user.id) {
+        return res.status(403).json({ msg: 'User not authorized' });
+      }
+
+      comment.body = req.body.body;
+
+      await comment.save();
+      await comment.populate('user', 'name');
+
+      res.json(comment);
+    } catch (error) {
+      console.error(error.message);
+      if (error.kind === 'ObjectId') {
+        return res.status(404).json({ msg: 'Comment not found' });
+      }
+      res.status(500).send('Server error');
+    }
+  }
+);
+
+/**
+ * @route   DELETE api/comments/:id
+ * @desc    Delete a comment
+ */
+app.delete('/api/comments/:id', auth, async (req, res) => {
+  try {
+    const comment = await Comment.findById(req.params.id);
+
+    if (!comment) {
+      return res.status(404).json({ msg: 'Comment not found' });
+    }
+
+    // Check if user owns the comment
+    if (comment.user.toString() !== req.user.id) {
+      return res.status(403).json({ msg: 'User not authorized' });
+    }
+
+    await Comment.findByIdAndDelete(req.params.id);
+
+    res.json({ msg: 'Comment removed' });
+  } catch (error) {
+    console.error(error.message);
+    if (error.kind === 'ObjectId') {
+      return res.status(404).json({ msg: 'Comment not found' });
+    }
+    res.status(500).send('Server error');
+  }
+});
+
 
 // Connection listener
 app.listen(3000, () => console.log(`Express server running on port 3000`));
