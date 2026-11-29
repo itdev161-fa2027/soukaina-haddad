@@ -1,6 +1,13 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { getPostById, deletePost, getComments, createComment } from '../services/api';
+import {
+  getPostById,
+  deletePost,
+  getComments,
+  createComment,
+  updateComment,
+  deleteComment,
+} from '../services/api';
 import { AuthContext } from '../context/authContext';
 import CommentList from '../components/CommentList';
 import CommentForm from '../components/CommentForm';
@@ -86,6 +93,22 @@ const PostDetail = () => {
     setComments([...comments, newComment]);
   };
 
+  const handleUpdateComment = async (commentId, body) => {
+    const updatedComment = await updateComment(commentId, body);
+    // Replace the old comment with the updated one
+    setComments(
+      comments.map((comment) =>
+        comment._id === commentId ? updatedComment : comment,
+      ),
+    );
+  };
+
+  const handleDeleteComment = async (commentId) => {
+    await deleteComment(commentId);
+    // Remove the deleted comment from the list
+    setComments(comments.filter((comment) => comment._id !== commentId));
+  };
+
   // Check if current user owns the post
   const canModify = user && post && user.id === post.user?._id;
 
@@ -151,7 +174,12 @@ const PostDetail = () => {
         {commentsError ? (
           <p className="comments-error">{commentsError}</p>
         ) : (
-          <CommentList comments={comments} />
+          <CommentList
+            comments={comments}
+            user={user}
+            onUpdate={handleUpdateComment}
+            onDelete={handleDeleteComment}
+          />
         )}
       </section>
     </div>
