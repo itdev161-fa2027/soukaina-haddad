@@ -1,7 +1,8 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getPostById, deletePost } from '../services/api';
+import { getPostById, deletePost, getComments } from '../services/api';
 import { AuthContext } from '../context/authContext';
+import CommentList from '../components/CommentList';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -11,6 +12,8 @@ const PostDetail = () => {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [comments, setComments] = useState([]);
+  const [commentsError, setCommentsError] = useState(null);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -30,6 +33,21 @@ const PostDetail = () => {
     };
 
     fetchPost();
+  }, [id]);
+
+  useEffect(() => {
+    const fetchComments = async () => {
+      try {
+        const data = await getComments(id);
+        setComments(data);
+        setCommentsError(null);
+      } catch (err) {
+        setCommentsError('Failed to load comments.');
+        console.error(err);
+      }
+    };
+
+    fetchComments();
   }, [id]);
 
   const formatDate = (dateString) => {
@@ -114,6 +132,14 @@ const PostDetail = () => {
           </div>
         )}
       </article>
+      <section className="comments-section">
+        <h2>Comments ({comments.length})</h2>
+        {commentsError ? (
+          <p className="comments-error">{commentsError}</p>
+        ) : (
+          <CommentList comments={comments} />
+        )}
+      </section>
     </div>
   );
 };
