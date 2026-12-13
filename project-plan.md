@@ -67,8 +67,22 @@ Problems: Postman could not send requests to localhost at first and showed a Clo
 
 Remaining work: In Week 4 I will run every check in What I Will Test, test the features from Activities 1-9 again, update the README, and record the video.
 
+## Final: Test Results
+
+- A logged-in user can add a comment, and it shows up right away under the post with their name and the date - pass
+- A visitor can read the comments but does not see the comment form or any Edit and Delete buttons - pass
+- The author of a comment can edit it, and the change is still there after refreshing the page - pass
+- The author of a comment can delete it after clicking OK in the confirmation, and clicking Cancel keeps it - pass
+- A different logged-in user does not see Edit and Delete on someone else's comment - pass
+- An edit or delete request for another user's comment sent from Postman gets a 403 status - pass
+- An empty comment and a comment over 500 characters are rejected with an error message - pass
+- When a post is deleted, its comments are removed from the database too - pass
+- Registering, logging in and out, and creating, editing, and deleting posts still work, as a logged-in user and as a visitor - pass
+
+Known issues: none
+
 ## AI Usage
 
 Tools: Claude
-What I used them for: compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, helped me write out the test checks and task order for this plan, helped me write the Comment model and the four comment routes in the same style as my post routes, walked me through testing the routes in Postman, and helped me write the CommentList, CommentItem, and CommentForm components and the comment code in PostDetail
-How I checked the result: I compared the plan with the Comments section of the Final Project Options and with my own server.js, auth middleware, and Post model to make sure the routes and fields match how my project already works. I tested every comment route in Postman as two different users before committing it, and checked that deleting a post also removed its comments. I tested each front-end task in the browser as a logged-in user and as a visitor before committing it.
+What I used them for: compared the enhancement options and how much each one would change, helped me list the routes and components for the Comments enhancement, helped me write out the test checks and task order for this plan, walked me through testing the routes in Postman and helped me write the Final Project Enhancement section of the README
+How I checked the result: I compared the plan with the Comments section of the Final Project Options and with my own server.js, auth middleware, and Post model to make sure the routes and fields match how my project already works. I tested every comment route in Postman as two different users before committing it, and checked that deleting a post also removed its comments. I tested each front-end task in the browser as a logged-in user and as a visitor before committing it. For the final version, I ran every check in What I Will Test again and retested the features from Activities 1-9, and all of them passed.
